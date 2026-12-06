@@ -1,0 +1,88 @@
+# ============================================================
+# QLoRA 微调配置文件
+# 修改此文件即可调整训练参数，无需修改代码
+# ============================================================
+
+# ==================== 数据集配置 ====================
+# 每个数据集有独立的配置和输出目录
+datasets:
+  # 默认数据集（HuggingFace 远程数据集）
+  belle_1m:
+    type: "remote"
+    name: "BelleGroup/train_1M_CN"
+    split: "train[:1000]"
+    output_dir: "./outputs/belle_1m"
+    training:
+      batch_size: 1
+      gradient_accumulation_steps: 4
+      learning_rate: 2e-4
+      num_train_epochs: 3
+      warmup_steps: 5
+      logging_steps: 50
+      save_steps: 500
+      save_total_limit: 2
+    sft:
+      packing: false
+      max_seq_length: 2048
+
+  # 鲁迅风格数据集
+  luxun:
+    type: "local"
+    path: "./datasets/luxun/luxun.json"
+    output_dir: "./outputs/luxun"
+    training:
+      batch_size: 1
+      gradient_accumulation_steps: 4
+      learning_rate: 1e-4
+      num_train_epochs: 2
+      warmup_steps: 5
+      logging_steps: 10
+      save_steps: 50
+      save_total_limit: 3
+    sft:
+      packing: false
+      max_seq_length: 512
+
+# ==================== 当前使用的数据集 ====================
+# 修改此值切换数据集
+current_dataset: "luxun"
+
+# ==================== 模型配置 ====================
+model:
+  name: "Qwen/Qwen2.5-3B-Instruct"
+  local_path: "./models/Qwen2.5-3B-Instruct"
+
+# ==================== 4-bit 量化配置 ====================
+quantization:
+  load_in_4bit: true
+  use_double_quant: true
+  quant_type: "nf4"
+  compute_dtype: "bfloat16"
+
+# ==================== LoRA 配置 ====================
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+# ==================== 推理配置 ====================
+inference:
+  max_new_tokens: 150
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true
+  repetition_penalty: 1.2
+  system_prompt: "You are Qwen, created by Alibaba Cloud."
+  test_queries:
+    - "如果在医院走廊看到一个障碍物，四足机器人应该如何更新语义地图？"
+

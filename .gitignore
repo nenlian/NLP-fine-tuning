@@ -1,0 +1,47 @@
+# 环境
+.venv/
+venv/
+ENV/
+env/
+.conda/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# 模型和数据
+models/
+checkpoints/
+outputs/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# 数据集缓存
+.cache/
+huggingface_cache/
+
+# 日志
+*.log
+runs/
+wandb/
+
+# 系统
+.env
+.env.local
+.env.*.local
+*.bak
+*.tmp

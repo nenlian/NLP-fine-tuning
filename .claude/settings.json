@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(conda env *)",
+      "Bash(C:/Users/nenlian/.conda/envs/nlp-unsloth/python.exe -m pip install modelscope)"
+    ]
+  }
+}
